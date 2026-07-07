@@ -3,7 +3,6 @@ const rootdir = require('../../utils/pathutils');
 const fs = require('fs');
 const dataFilePath = path.join(rootdir, 'data', 'brokers.json');
 
-
 module.exports = class editAddBroker {
     constructor(brokerDataTags, brokerName, brokerEditorsPick, brokerLogo, brokerDescription, brokerRating, brokerTags, brokerLeverage, brokerMinDeposit, brokerMinSpread) {
         this.brokerDataTags = brokerDataTags;
@@ -19,13 +18,37 @@ module.exports = class editAddBroker {
     }
 
     save() {
-        fs.writeFile(dataFilePath, JSON.stringify(this), (err) => {
-            if (err) {
-                console.error('Error saving broker data:', err);
-            } else {
-                console.log('Broker data saved successfully.');
-            }
-        });
+        // editAddBroker.fetchAll((brokers)=>{
+        //     this.brokerId = Math.random().toString();
+        //     brokers.push(this);
+        //     fs.writeFile(dataFilePath, JSON.stringify(this), (err) => {
+        //     if (err) {
+        //         console.error('Error saving broker data:', err);
+        //     } else {
+        //         console.log('Broker data saved successfully.');
+        //     }
+        // });
+        // })
+// let brokers = [];
+
+        console.log('Save method executed');
+        editAddBroker.fetchAll((brokers) => {
+            this.id = Math.random().toString(); // Generate a unique ID for the home
+            console.log('editAddBroker.fetchAll executed');
+
+            brokers.push(this);
+
+            fs.writeFile(dataFilePath, JSON.stringify(brokers), error => {
+                if (error) {
+                    console.error('Error writing home data to file:', error);
+                } else {
+                    console.log('Write File Callback executed');
+                    console.log('Home data saved successfully.');
+                    // cb();
+                }
+            });
+        })
+        
     }
 
     static fetchAll(callback) {
@@ -36,6 +59,8 @@ module.exports = class editAddBroker {
             } else {
                 const brokers = JSON.parse(fileContent);
                 callback(brokers);
+                    console.log('File read successfully.');
+
             }
         });
     }

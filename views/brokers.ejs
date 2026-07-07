@@ -120,13 +120,13 @@
     white-space: nowrap;
   }
 
-    .stars{
-      display: flex;
+  .stars {
+    display: flex;
     justify-items: flex-start;
-      color: var(--pages-text2);
+    color: var(--pages-text2);
 
-     }
-     
+  }
+
   .full-filled-star {
     color: var(--pages-gold);
     /* border: 1px solid var(--pages-gold); */
@@ -221,14 +221,15 @@
           <button class="filter-btn" onclick="filterBrokers(this,'low-deposit')">Low Deposit</button>
           <button class="filter-btn" onclick="filterBrokers(this,'welcome-bonus')">Welcome Bonus</button>
         </div>
-
+        <% editAddBroker.forEach(broker=> { %>
         <div id="broker-list">
           <!-- Broker 1 -->
-          <div class="broker-row" data-tags="<%= editAddBroker.brokerDataTags.join(' ') %>">
-            <div class="broker-logo"><%= editAddBroker.brokerLogo %></div>
+          <input hidden class="brokerId" type="text" value="<%= broker.id %>">
+          <div class="broker-row" data-tags="<%= broker.brokerDataTags.join(' ') %>">
+            <div class="broker-logo"><%= broker.brokerLogo %></div>
             <div class="broker-info">
-              <h3><%= editAddBroker.brokerName %> <span
-                  class="badge badge-gold"><%= editAddBroker.brokerEditorsPick %></span></h3>
+              <h3><%= broker.brokerName %> <span class="badge badge-gold"><%= broker.brokerEditorsPick %></span></h3>
+              <div hidden class="broker-rating" data-rating="<%= broker.brokerRating %>"></div>
               <div class="stars rating-stars">
                 <span class="star">★</span>
                 <span class="star">★</span>
@@ -236,134 +237,30 @@
                 <span class="star">★</span>
                 <span class="star">★</span>
               </div>
-              <p><%= editAddBroker.brokerDescription %></p>
-              <div class="tags"><span class="tag"><%= editAddBroker.brokerTags[0] %></span><span
-                  class="tag"><%= editAddBroker.brokerTags[1] %></span><span
-                  class="tag"><%= editAddBroker.brokerTags[2] %></span><span
-                  class="tag"><%= editAddBroker.brokerTags[3] %></span></div>
+              <p><%= broker.brokerDescription %></p>
+              <div class="tags"><span class="tag"><%= broker.brokerTags[0] %></span><span
+                  class="tag"><%= broker.brokerTags[1] %></span><span
+                  class="tag"><%= broker.brokerTags[2] %></span><span class="tag"><%= broker.brokerTags[3] %></span>
+              </div>
 
             </div>
-            <div class="broker-stat"><strong class="text-gold"><%= editAddBroker.brokerLeverage %></strong><span>Max
+            <div class="broker-stat"><strong class="text-gold"><%= broker.brokerLeverage %></strong><span>Max
                 Leverage</span></div>
-            <div class="broker-stat"><strong>$<%= editAddBroker.brokerMinDeposit %></strong><span>Min Deposit</span>
+            <div class="broker-stat"><strong>$<%= broker.brokerMinDeposit %></strong><span>Min Deposit</span>
             </div>
-            <div class="broker-stat"><strong class="text-green"><%= editAddBroker.brokerMinSpread %></strong><span>Min
+            <div class="broker-stat"><strong class="text-green"><%= broker.brokerMinSpread %></strong><span>Min
                 Spread</span></div>
             <div class="pages-openAccount">
               <a href="broker-review.html" class="btn-secondary">Read Review</a>
               <a href="/open-account" class="btn-primary">Open Account</a>
             </div>
           </div>
+          <%}) %>
 
-
-
-
-
-
-
-
-
-
-          <!-- Broker 1 -->
-          <div class="broker-row" data-tags="ecn low-deposit">
-            <div class="broker-logo">EX</div>
-            <div class="broker-info">
-              <h3>Exness <span class="badge badge-gold">Editor's Pick</span></h3>
-              <div class="stars">★★★★★</div>
-              <p>Industry-leading ultra-low spreads, instant withdrawals, and exceptional Pakistani support.</p>
-              <div class="tags"><span class="tag">FCA</span><span class="tag">CySEC</span><span
-                  class="tag">ECN</span><span class="tag">Instant Withdrawal</span></div>
-            </div>
-            <div class="broker-stat"><strong class="text-gold">1:2000</strong><span>Max Leverage</span></div>
-            <div class="broker-stat"><strong>$1</strong><span>Min Deposit</span></div>
-            <div class="broker-stat"><strong class="text-green">0.0</strong><span>Min Spread</span></div>
-            <div class="pages-openAccount">
-              <a href="broker-review.html" class="btn-secondary">Read Review</a>
-              <a href="/open-account" class="btn-primary">Open Account</a>
-            </div>
-          </div>
-
-          <!-- Broker 2 -->
-          <div class="broker-row" data-tags="welcome-bonus standard">
-            <div class="broker-logo">XM</div>
-            <div class="broker-info">
-              <h3>XM Global</h3>
-              <div class="stars">★★★★★</div>
-              <p>Best for beginners. $30 no-deposit bonus, 1000+ instruments, 24/7 multilingual support.</p>
-              <div class="tags"><span class="tag">CySEC</span><span class="tag">ASIC</span><span class="tag">$30
-                  Bonus</span><span class="tag">MT4/MT5</span></div>
-            </div>
-            <div class="broker-stat"><strong class="text-gold">1:888</strong><span>Max Leverage</span></div>
-            <div class="broker-stat"><strong>$5</strong><span>Min Deposit</span></div>
-            <div class="broker-stat"><strong class="text-green">0.6</strong><span>Min Spread</span></div>
-            <div class="pages-openAccount">
-              <a href="broker-review.html" class="btn-secondary">Read Review</a>
-              <a href="/open-account" class="btn-primary">Open Account</a>
-            </div>
-          </div>
-
-          <!-- Broker 3 -->
-          <div class="broker-row" data-tags="ecn">
-            <div class="broker-logo">IC</div>
-            <div class="broker-info">
-              <h3>IC Markets</h3>
-              <div class="stars">★★★★★</div>
-              <p>True ECN execution. Raw spreads from 0.0 pips. Ideal for scalpers and algo traders.</p>
-              <div class="tags"><span class="tag">ASIC</span><span class="tag">ECN</span><span class="tag">Raw
-                  Spreads</span><span class="tag">cTrader</span></div>
-            </div>
-            <div class="broker-stat"><strong class="text-gold">1:500</strong><span>Max Leverage</span></div>
-            <div class="broker-stat"><strong>$200</strong><span>Min Deposit</span></div>
-            <div class="broker-stat"><strong class="text-green">0.0</strong><span>Min Spread</span></div>
-            <div class="pages-openAccount">
-              <a href="broker-review.html" class="btn-secondary">Read Review</a>
-              <a href="/open-account" class="btn-primary">Open Account</a>
-            </div>
-          </div>
-
-          <!-- Broker 4 -->
-          <div class="broker-row" data-tags="ecn crypto">
-            <div class="broker-logo">FP</div>
-            <div class="broker-info">
-              <h3>FP Markets</h3>
-              <div class="stars">★★★★☆</div>
-              <p>Australian regulated ECN broker with excellent crypto CFD offering and fast execution.</p>
-              <div class="tags"><span class="tag">ASIC</span><span class="tag">ECN</span><span class="tag">Crypto
-                  CFDs</span><span class="tag">MT5</span></div>
-            </div>
-            <div class="broker-stat"><strong class="text-gold">1:500</strong><span>Max Leverage</span></div>
-            <div class="broker-stat"><strong>$100</strong><span>Min Deposit</span></div>
-            <div class="broker-stat"><strong class="text-green">0.0</strong><span>Min Spread</span></div>
-            <div class="pages-openAccount">
-              <a href="broker-review.html" class="btn-secondary">Read Review</a>
-              <a href="/open-account" class="btn-primary">Open Account</a>
-            </div>
-          </div>
-
-          <!-- Broker 5 -->
-          <div class="broker-row" data-tags="standard welcome-bonus">
-            <div class="broker-logo">AX</div>
-            <div class="broker-info">
-              <h3>AxiTrader</h3>
-              <div class="stars">★★★★☆</div>
-              <p>Reliable mid-tier broker with consistent execution and strong educational resources.</p>
-              <div class="tags"><span class="tag">FCA</span><span class="tag">ASIC</span><span
-                  class="tag">Standard</span><span class="tag">MT4</span></div>
-            </div>
-            <div class="broker-stat"><strong class="text-gold">1:400</strong><span>Max Leverage</span></div>
-            <div class="broker-stat"><strong>$0</strong><span>Min Deposit</span></div>
-            <div class="broker-stat"><strong class="text-green">0.4</strong><span>Min Spread</span></div>
-            <div class="pages-openAccount">
-              <a href="broker-review.html" class="btn-secondary">Read Review</a>
-              <a href="/open-account" class="btn-primary">Open Account</a>
-            </div>
+          <div class="compare-brokers">
+            <a href="/compare-brokers" class="btn-primary">📊 Compare All Brokers Side-by-Side</a>
           </div>
         </div>
-
-        <div class="compare-brokers">
-          <a href="/compare-brokers" class="btn-primary">📊 Compare All Brokers Side-by-Side</a>
-        </div>
-      </div>
     </section>
   </div>
 
@@ -388,28 +285,61 @@
 
 
     // MY LOGIC ::::::::::::::::::::::::::::::::::::::::::
-    let ratingStars = document.querySelectorAll('.rating-stars span');
+// :::::::::::::::::::::::: FINAL RESOLVED LOGIC ::::::::::::::::::::::::
 
-    console.log(typeof `<%= editAddBroker.brokerRating %>`);
-    for (let i = 0; i < Number(`<%= editAddBroker.brokerRating %>`); i++) {
-      if (Number.isInteger(+`<%= editAddBroker.brokerRating %>`)) {
-        console.log('the number is an integer', this.value);
+// 1. Find all hidden inputs/elements with the class '.brokerId' on the page and loop through each one
+document.querySelectorAll('.brokerId').forEach(broker => {
+  
+  // Log the adjacent element container (the container right next to our ID input) to verify DOM tracking
+  console.log('Next sibling container:', broker.nextElementSibling);
 
-        ratingStars[i].classList.add('full-filled-star');
+  // 2. Look INSIDE this specific broker's next sibling container to find ONLY its 5 star elements
+  // This isolates our star search so we never accidentally touch another broker's stars
+  let ratingStars = broker.nextElementSibling.querySelectorAll('.rating-stars span');
 
-      } else {
+  // 3. Find the element holding the rating data attribute INSIDE this broker's specific container
+  // RESOLVED BUG: Changed from '#' (ID) to '.' (Class) to prevent duplicate ID selector bugs on the page
+  let brokerRatingElement = broker.nextElementSibling.querySelector('.broker-rating');
+  
+  // Read the rating string value out of the 'data-rating' attribute on that element
+  let rating = brokerRatingElement.dataset.rating;
+  
+  // Debug logs to verify we have the right data and strings in the browser console
+  console.log('Current broker data rating string:', rating);
+  console.log('Type of rating variable:', typeof rating);
+  console.log('Target stars for this broker:', ratingStars);
 
-        ratingStars[i].classList.add('full-filled-star');
-        console.log('the number is not an integer');
+  // 4. Convert the rating string to a number and loop through our star index count (up to max rating)
+  for (let i = 0; i < Number(rating); i++) {
+    
+    // Check if the overall rating is a clean whole integer (e.g., 4 or 5)
+    // The '+' shorthand converts the string 'rating' into a number before checking
+    if (Number.isInteger(+rating)) {
+      console.log('The rating number is a whole integer:', rating);
 
-        if (Number(`<%= editAddBroker.brokerRating %>`) - i < 1) {
-          ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
-          console.log('Star is half filled. the number is not an integer');
-        }
+      // Add the full-star styling class to the star at the current loop index 'i'
+      ratingStars[i].classList.add('full-filled-star');
 
+    } else {
+      // If the number contains decimals (e.g., 0.6 or 4.5), execute this fallback branch
+      console.log('The rating number is a decimal/fraction:', rating);
+
+      // First, provisionally light up the star at index 'i' fully
+      ratingStars[i].classList.add('full-filled-star');
+
+      // 5. Evaluate if the remaining fractional value is less than 1 
+      // Example: If rating is 0.6 and i = 0 -> (0.6 - 0) = 0.6. This is < 1, meaning this star is the fraction!
+      if (Number(rating) - i < 1) {
+        // Swap out the full-star style for the half-filled style on this final index
+        ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
+        console.log('Star index matches the decimal remainder. Styled as half-filled.');
       }
-
     }
+  }
+});
+
+
+
   </script>
   <script src="/js/theme.js"></script>
 

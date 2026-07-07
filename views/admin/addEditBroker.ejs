@@ -652,7 +652,7 @@
                 <div class="form-group">
                   <label for="brokerMinSpread">Minimum spread</label>
                   <input id="brokerMinSpread" type="text" name="brokerMinSpread" class="form-input"
-                    placeholder="1:2000">
+                    placeholder="0.0" step="0.1">
                 </div>
               </div>
             </div>
@@ -745,6 +745,16 @@
 
     let brokerMinSpread = document.querySelector('input[name="brokerMinSpread"]');
     brokerMinSpread.addEventListener('input', function () {
+
+      if (this.value.length === 1) {
+        this.value = this.value.substring(0, 1) + ".";
+      }
+
+
+      // }
+    })
+     let brokerLeverage = document.querySelector('input[name="brokerLeverage"]');
+    brokerLeverage.addEventListener('input', function () {
 
       if (this.value.length === 1) {
         this.value = this.value.substring(0, 1) + ":";
