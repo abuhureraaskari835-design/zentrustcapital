@@ -127,43 +127,8 @@
 
   }
 
-  .full-filled-star {
-    color: var(--pages-gold);
-    /* border: 1px solid var(--pages-gold); */
-  }
-
-  .half-filled-star {
-    color: var(--pages-text2);
-    /* 1. Base right side color (empty grey) */
-    position: relative;
-    display: inline-block;
-  }
-
-  .half-filled-star::after {
-    display: flex;
-    /* 2. Creates a pseudo-element overlay */
-    content: '★';
-    /* content: '☆'; */
-    /* 3. MUST duplicate the star string to provide text vector bounds */
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50%;
-    /* 4. Slices the overlay box precisely in half horizontally */
-    height: 100%;
-
-    /* 5. Your exact top-to-bottom transparency gradient mask */
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent);
-    mask-image: linear-gradient(to right, var(--pages-gold), var(--pages-gold));
-
-    /* 6. THE MAGIC: Snaps the mask edges tightly to the letter paths of your '★' */
-    -webkit-mask-clip: text;
-
-    /* 7. The filled overlay color (gold) */
-    color: var(--pages-gold);
-
-    z-index: 1;
-    /* 8. Layers the gold half-star directly on top */
+  form>.btn-primary {
+    background: red;
   }
 
   @media(max-width:900px) {
@@ -221,7 +186,7 @@
           <button class="filter-btn" onclick="filterBrokers(this,'low-deposit')">Low Deposit</button>
           <button class="filter-btn" onclick="filterBrokers(this,'welcome-bonus')">Welcome Bonus</button>
         </div>
-        <% editAddBroker.forEach(broker=> { %>
+        <% editAddBroker.forEach(broker => { %>
         <div id="broker-list">
           <!-- Broker 1 -->
           <input hidden class="brokerId" type="text" value="<%= broker.id %>">
@@ -238,11 +203,11 @@
                 <span class="star">★</span>
               </div>
               <p><%= broker.brokerDescription %></p>
-              <div class="tags"><span class="tag"><%= broker.brokerTags[0] %></span><span
-                  class="tag"><%= broker.brokerTags[1] %></span><span
-                  class="tag"><%= broker.brokerTags[2] %></span><span class="tag"><%= broker.brokerTags[3] %></span>
+              <div class="tags">
+              <% broker.brokerTags.forEach(tag => { %>
+                <span class="tag"><%= tag %></span>
+              <% }) %>
               </div>
-
             </div>
             <div class="broker-stat"><strong class="text-gold"><%= broker.brokerLeverage %></strong><span>Max
                 Leverage</span></div>
@@ -251,8 +216,15 @@
             <div class="broker-stat"><strong class="text-green"><%= broker.brokerMinSpread %></strong><span>Min
                 Spread</span></div>
             <div class="pages-openAccount">
-              <a href="broker-review.html" class="btn-secondary">Read Review</a>
+              <a href="/brokers/<%= broker.id %>" class="btn-secondary">Read Review</a>
               <a href="/open-account" class="btn-primary">Open Account</a>
+              <form action="/delete-broker/<%= broker.id %>" method="POST" style="display: inline;">
+                <button type="submit" class="btn-primary"
+                  onclick="return confirm('Are you sure you want to delete this broker?')">
+                  Delete Broker
+                </button>
+              </form>
+
             </div>
           </div>
           <%}) %>
@@ -285,61 +257,58 @@
 
 
     // MY LOGIC ::::::::::::::::::::::::::::::::::::::::::
-// :::::::::::::::::::::::: FINAL RESOLVED LOGIC ::::::::::::::::::::::::
+    // :::::::::::::::::::::::: FINAL RESOLVED LOGIC ::::::::::::::::::::::::
 
-// 1. Find all hidden inputs/elements with the class '.brokerId' on the page and loop through each one
-document.querySelectorAll('.brokerId').forEach(broker => {
-  
-  // Log the adjacent element container (the container right next to our ID input) to verify DOM tracking
-  console.log('Next sibling container:', broker.nextElementSibling);
+    // 1. Find all hidden inputs/elements with the class '.brokerId' on the page and loop through each one
+    document.querySelectorAll('.brokerId').forEach(broker => {
 
-  // 2. Look INSIDE this specific broker's next sibling container to find ONLY its 5 star elements
-  // This isolates our star search so we never accidentally touch another broker's stars
-  let ratingStars = broker.nextElementSibling.querySelectorAll('.rating-stars span');
+      // Log the adjacent element container (the container right next to our ID input) to verify DOM tracking
+      console.log('Next sibling container:', broker.nextElementSibling);
 
-  // 3. Find the element holding the rating data attribute INSIDE this broker's specific container
-  // RESOLVED BUG: Changed from '#' (ID) to '.' (Class) to prevent duplicate ID selector bugs on the page
-  let brokerRatingElement = broker.nextElementSibling.querySelector('.broker-rating');
-  
-  // Read the rating string value out of the 'data-rating' attribute on that element
-  let rating = brokerRatingElement.dataset.rating;
-  
-  // Debug logs to verify we have the right data and strings in the browser console
-  console.log('Current broker data rating string:', rating);
-  console.log('Type of rating variable:', typeof rating);
-  console.log('Target stars for this broker:', ratingStars);
+      // 2. Look INSIDE this specific broker's next sibling container to find ONLY its 5 star elements
+      // This isolates our star search so we never accidentally touch another broker's stars
+      let ratingStars = broker.nextElementSibling.querySelectorAll('.rating-stars span');
 
-  // 4. Convert the rating string to a number and loop through our star index count (up to max rating)
-  for (let i = 0; i < Number(rating); i++) {
-    
-    // Check if the overall rating is a clean whole integer (e.g., 4 or 5)
-    // The '+' shorthand converts the string 'rating' into a number before checking
-    if (Number.isInteger(+rating)) {
-      console.log('The rating number is a whole integer:', rating);
+      // 3. Find the element holding the rating data attribute INSIDE this broker's specific container
+      // RESOLVED BUG: Changed from '#' (ID) to '.' (Class) to prevent duplicate ID selector bugs on the page
+      let brokerRatingElement = broker.nextElementSibling.querySelector('.broker-rating');
 
-      // Add the full-star styling class to the star at the current loop index 'i'
-      ratingStars[i].classList.add('full-filled-star');
+      // Read the rating string value out of the 'data-rating' attribute on that element
+      let rating = brokerRatingElement.dataset.rating;
 
-    } else {
-      // If the number contains decimals (e.g., 0.6 or 4.5), execute this fallback branch
-      console.log('The rating number is a decimal/fraction:', rating);
+      // Debug logs to verify we have the right data and strings in the browser console
+      console.log('Current broker data rating string:', rating);
+      console.log('Type of rating variable:', typeof rating);
+      console.log('Target stars for this broker:', ratingStars);
 
-      // First, provisionally light up the star at index 'i' fully
-      ratingStars[i].classList.add('full-filled-star');
+      // 4. Convert the rating string to a number and loop through our star index count (up to max rating)
+      for (let i = 0; i < Number(rating); i++) {
 
-      // 5. Evaluate if the remaining fractional value is less than 1 
-      // Example: If rating is 0.6 and i = 0 -> (0.6 - 0) = 0.6. This is < 1, meaning this star is the fraction!
-      if (Number(rating) - i < 1) {
-        // Swap out the full-star style for the half-filled style on this final index
-        ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
-        console.log('Star index matches the decimal remainder. Styled as half-filled.');
+        // Check if the overall rating is a clean whole integer (e.g., 4 or 5)
+        // The '+' shorthand converts the string 'rating' into a number before checking
+        if (Number.isInteger(+rating)) {
+          console.log('The rating number is a whole integer:', rating);
+
+          // Add the full-star styling class to the star at the current loop index 'i'
+          ratingStars[i].classList.add('full-filled-star');
+
+        } else {
+          // If the number contains decimals (e.g., 0.6 or 4.5), execute this fallback branch
+          console.log('The rating number is a decimal/fraction:', rating);
+
+          // First, provisionally light up the star at index 'i' fully
+          ratingStars[i].classList.add('full-filled-star');
+
+          // 5. Evaluate if the remaining fractional value is less than 1 
+          // Example: If rating is 0.6 and i = 0 -> (0.6 - 0) = 0.6. This is < 1, meaning this star is the fraction!
+          if (Number(rating) - i < 1) {
+            // Swap out the full-star style for the half-filled style on this final index
+            ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
+            console.log('Star index matches the decimal remainder. Styled as half-filled.');
+          }
+        }
       }
-    }
-  }
-});
-
-
-
+    });
   </script>
   <script src="/js/theme.js"></script>
 

@@ -29,7 +29,7 @@ module.exports = class editAddBroker {
         //     }
         // });
         // })
-// let brokers = [];
+        // let brokers = [];
 
         console.log('Save method executed');
         editAddBroker.fetchAll((brokers) => {
@@ -40,15 +40,15 @@ module.exports = class editAddBroker {
 
             fs.writeFile(dataFilePath, JSON.stringify(brokers), error => {
                 if (error) {
-                    console.error('Error writing home data to file:', error);
+                    console.error('Error writing Broker data to file:', error);
                 } else {
                     console.log('Write File Callback executed');
-                    console.log('Home data saved successfully.');
+                    console.log('Broker data saved successfully.');
                     // cb();
                 }
             });
         })
-        
+
     }
 
     static fetchAll(callback) {
@@ -59,9 +59,36 @@ module.exports = class editAddBroker {
             } else {
                 const brokers = JSON.parse(fileContent);
                 callback(brokers);
-                    console.log('File read successfully.');
+                console.log('File read successfully.');
 
             }
         });
     }
+
+    static findByid(brokerId, callback) {
+        editAddBroker.fetchAll(brokerFetch => {
+            const brokerFound = brokerFetch.find(broker => broker.id === brokerId);
+            callback(brokerFound);
+        })
+    }
+
+    static deleteById(deleteBrokerId, callback) {
+        // 1. Get the entire list of brokers
+        editAddBroker.fetchAll(brokers => {
+            // 2. Filter out the broker you want to remove
+            const updatedBrokers = brokers.filter(broker => broker.id !== deleteBrokerId);
+
+            // 3. Directly overwrite the file with the clean list
+            fs.writeFile(dataFilePath, JSON.stringify(updatedBrokers), error => {
+                if (error) {
+                    console.error('Error deleting broker data:', error);
+                } else {
+                    console.log('Broker deleted successfully.');
+                    callback(); // Execute the callback to redirect the page
+                }
+            });
+        });
+    }
+
+
 }

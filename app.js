@@ -20,6 +20,8 @@ const compareBrokersPageRouter = require('./routes/compare-brokers.js');
 const brokerReviewRouter = require('./routes/broker-review.js');
 const aboutReviewRouter = require('./routes/about.js');
 const addEditBroker = require('./routes/admin/addEditBroker.js');
+
+
 const { connectMongo } = require('./utils/databaseutil.js');
 
 app.use(express.static(path.join(rootdir, 'Public')));
@@ -53,7 +55,8 @@ app.use(addEditBroker);
 //     res.render('index');
 // });
 
-
+const pageNotFoundRouter = require('./controllers/error404.js');
+app.use(pageNotFoundRouter.pageNotFoundController);
 
 
 const port = process.env.PORT || 3000;
