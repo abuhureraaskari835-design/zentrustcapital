@@ -4,6 +4,6 @@ const getbrokerReviewPage = require(path.join(rootdir, 'controllers', 'broker-re
 const express = require('express');
 
 const brokerReviewPageRouter = express.Router();
-brokerReviewPageRouter.get('/broker-review', getbrokerReviewPage.brokerReviewPController);
+brokerReviewPageRouter.get('/broker-review:j', getbrokerReviewPage.brokerReviewPController);
 
 module.exports = brokerReviewPageRouter;

@@ -37,15 +37,3 @@ exports.readMoreBrokerPageController = (req, res, next) => {
     })
 }
 
-exports.postDeleteBrokerController = (req, res, next) => {
-    // 1. Extract the broker ID from the URL parameters
-    const deleteBrokerId = req.params.h; 
-
-    // 2. Call the delete method from your Model
-    editAddBroker.deleteById(deleteBrokerId, () => {
-        // 3. Redirect back to the main list page after successful deletion
-        res.redirect('/brokers'); 
-    });
-};
-
-

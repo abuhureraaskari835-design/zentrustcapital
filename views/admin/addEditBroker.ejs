@@ -15,7 +15,7 @@
     padding: 0 20px;
   }
 
- 
+
 
   .broker-form-card {
     position: relative;
@@ -386,6 +386,7 @@
     background: var(--surface-hover);
     color: var(--mist2);
     transition: background 0.25s ease;
+    cursor: pointer;
   }
 
   .full-filled-star {
@@ -424,7 +425,7 @@
     font-size: 0.82rem;
     color: var(--mist2);
     font-weight: 600;
-        justify-content: space-between;
+    justify-content: space-between;
     align-items: center;
     width: 200px;
   }
@@ -518,22 +519,22 @@
     <div class="container">
       <div class="broker-form-page">
 
-<span class="section-label">
+        <span class="section-label">
           <div class="ld">✦</div>
           Admin · Broker Directory
         </span>
         <div class="broker-form-card">
           <div class="broker-form-card-head">
             <div>
-              <h2>Add / Edit Broker</h2>
+              <h2><% editing ? 'Edit Broker' : 'Add Broker' %></h2>
               <p>Fill in the broker details below. Fields are grouped by purpose so listings stay consistent across the
                 directory.</p>
             </div>
             <span class="broker-form-status">● Draft</span>
           </div>
 
-          <form action="/admin/addEditBroker" method="post">
-            <input type="hidden" name="brokerId">
+          <form action="/admin/<%= editing ? 'edit-broker' : 'add-broker' %>" method="post">
+            <input type="hidden" name="brokerId" value="<%= editing ? editAddBroker.id : '' %>">
 
             <!-- Step 1: Identity -->
             <div class="form-section">
@@ -547,20 +548,21 @@
 
                   <div class="form-group">
                     <label for="brokerName">Broker name</label>
-                    <input id="brokerName" type="text" name="brokerName" class="form-input"
-                      placeholder="e.g. Alpha Trading">
+                    <input id="brokerName" value="<%= editing ? editAddBroker.brokerName : '' %>" type="text"
+                      name="brokerName" class="form-input" placeholder="e.g. Alpha Trading">
                   </div>
 
                   <label class="editors-pick-toggle">
-                    <input type="checkbox" name="brokerEditorsPick" value="Editor's Pick">
+                    <input type="checkbox" name="brokerEditorsPick" value="Editor's Pick"
+                      <%= editing && editAddBroker.brokerEditorsPick ? 'checked' : '' %>>
                     Editor's Pick
                   </label>
                 </div>
 
                 <div class="form-group full-width">
                   <label for="brokerLogo">Broker logo URL</label>
-                  <input id="brokerLogo" type="text" name="brokerLogo" class="form-input"
-                    placeholder="https://example.com/logo.png">
+                  <input id="brokerLogo" value="<%= editing ? editAddBroker.brokerLogo : '' %>" type="text"
+                    name="brokerLogo" class="form-input" placeholder="https://example.com/logo.png">
                 </div>
               </div>
             </div>
@@ -573,8 +575,9 @@
                 <div class="form-group full-width">
                   <label for="brokerRating">Rating <span class="label-hint">— 0 to 5, decimals allowed</span></label>
                   <div class="rating-field">
-                    <input id="brokerRating" type="number" value="0" name="brokerRating" class="form-input" min="0"
-                      max="5" step="0.1" placeholder="0.0" style="max-width: 110px;">
+                    <input id="brokerRating" type="number" value="<%= editing? editAddBroker.brokerRating : '0' %>"
+                      name="brokerRating" class="form-input" min="0" max="5" step="0.1" placeholder="0.0"
+                      style="max-width: 110px;">
                     <div class="rating-stars">
                       <span class="star">★</span>
                       <span class="star">★</span>
@@ -589,7 +592,7 @@
                 <div class="form-group full-width">
                   <label for="brokerDescription">Description</label>
                   <textarea id="brokerDescription" name="brokerDescription" class="form-textarea"
-                    placeholder="Write a short description for the broker..."></textarea>
+                    placeholder="Write a short description for the broker..."><%= editing ? editAddBroker.brokerDescription : '' %></textarea>
                 </div>
               </div>
             </div>
@@ -602,15 +605,23 @@
                 <fieldset class="full-width form-fieldset">
                   <legend>Data tags</legend>
                   <div class="checkbox-grid checkbox-grid--3">
-                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="ecn"> ECN
+                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="ecn"
+                        <%= editing && editAddBroker.brokerDataTags && editAddBroker.brokerDataTags.includes('ecn') ? 'checked' : '' %>>
+                      ECN
                       Brokers</label>
-                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="standard">
+                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="standard"
+                        <%= editing && editAddBroker.brokerDataTags && editAddBroker.brokerDataTags.includes('standard') ? 'checked' : '' %>>
                       Standard</label>
-                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="crypto"> Crypto
+                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="crypto"
+                        <%= editing && editAddBroker.brokerDataTags && editAddBroker.brokerDataTags.includes('crypto') ? 'checked' : '' %>>
+                      Crypto
                       Friendly</label>
-                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="low-deposit"> Low
+                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="low-deposit"
+                        <%= editing && editAddBroker.brokerDataTags && editAddBroker.brokerDataTags.includes('low-deposit') ? 'checked' : '' %>>
+                      Low
                       Deposit</label>
-                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="welcome-bonus">
+                    <label class="checkbox-item"><input type="checkbox" name="brokerDataTags" value="welcome-bonus"
+                        <%= editing && editAddBroker.brokerDataTags && editAddBroker.brokerDataTags.includes('welcome-bonus') ? 'checked' : '' %>>
                       Welcome
                       Bonus</label>
                   </div>
@@ -619,10 +630,17 @@
                 <fieldset class="full-width form-fieldset">
                   <legend>Broker tags</legend>
                   <div class="checkbox-grid">
-                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="FCA"> FCA</label>
-                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="CySEC"> CySEC</label>
-                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="ECN"> ECN</label>
-                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="Instant Withdrawal">
+                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="FCA"
+                        <%= editing && editAddBroker.brokerTags && editAddBroker.brokerTags.includes('FCA') ? 'checked' : '' %>>
+                      FCA</label>
+                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="CySEC"
+                        <%= editing && editAddBroker.brokerTags && editAddBroker.brokerTags.includes('CySEC') ? 'checked' : '' %>>
+                      CySEC</label>
+                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="ECN"
+                        <%= editing && editAddBroker.brokerTags && editAddBroker.brokerTags.includes('ECN') ? 'checked' : '' %>>
+                      ECN</label>
+                    <label class="checkbox-item"><input type="checkbox" name="brokerTags" value="Instant Withdrawal"
+                        <%= editing && editAddBroker.brokerTags && editAddBroker.brokerTags.includes('Instant Withdrawal') ? 'checked' : '' %>>
                       Instant Withdrawal</label>
                   </div>
                 </fieldset>
@@ -636,23 +654,24 @@
               <div class="inline-inputs inline-inputs--3">
                 <div class="form-group">
                   <label for="brokerLeverage">Leverage</label>
-                  <input id="brokerLeverage" type="text" name="brokerLeverage" class="form-input"
-                    placeholder="e.g. 1:500">
+                  <input id="brokerLeverage" type="text" value="<%= editing? editAddBroker.brokerLeverage : '' %>"
+                    name="brokerLeverage" class="form-input" placeholder="e.g. 1:500">
                 </div>
 
                 <div class="form-group">
                   <label for="brokerMinDeposit">Minimum deposit</label>
                   <div class="input-with-prefix">
                     <span class="input-prefix">$</span>
-                    <input id="brokerMinDeposit" type="number" name="brokerMinDeposit" class="form-input"
-                      placeholder="100">
+                    <input id="brokerMinDeposit" type="number"
+                      value="<%= editing? editAddBroker.brokerMinDeposit : '' %>" name="brokerMinDeposit"
+                      class="form-input" placeholder="100">
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label for="brokerMinSpread">Minimum spread</label>
-                  <input id="brokerMinSpread" type="text" name="brokerMinSpread" class="form-input"
-                    placeholder="0.0" step="0.1">
+                  <input id="brokerMinSpread" type="text" value="<%= editing? editAddBroker.brokerMinSpread : '' %>"
+                    name="brokerMinSpread" class="form-input" placeholder="0.0" step="0.1">
                 </div>
               </div>
             </div>
@@ -670,54 +689,100 @@
 
   <script>
     let ratingInput = document.querySelector('input[name="brokerRating"]');
+    const ratingReadout = document.getElementById('ratingReadout');
 
     let ratingStars = document.querySelectorAll('.rating-stars span');
     console.log(ratingInput);
     console.log(ratingStars);
 
+
     // MY LOGIC ::::::::::::::::::::::::::::::::::::::::::
 
-    ratingInput.addEventListener('input', function () {
-      // 2. Parse the value to a number (use parseInt or Number)
 
-      ratingStars.forEach(star => {
-        star.classList.remove('full-filled-star', 'half-filled-star');
-      });
-      for (let i = 0; i < this.value; i++) {
-        // star = ratingStars[i];
-        if (Number.isInteger(+this.value)) {
-          console.log('the number is an integer', this.value);
+    document.addEventListener('DOMContentLoaded', function () {
+      let ratingInput = document.querySelector('input[name="brokerRating"]');
+      const ratingReadout = document.getElementById('ratingReadout');
+      let ratingStars = document.querySelectorAll('.rating-stars span');
 
-          ratingStars[i].classList.add('full-filled-star');
+      console.log("Input:", ratingInput);
+      console.log("Stars:", ratingStars);
 
-        } else {
+      // 1. PURE DRAWING LOGIC: Colors stars based on the value passed to it
+      function updateStars(value) {
+        let val = parseFloat(value) || 0;
 
-          ratingStars[i].classList.add('full-filled-star');
-          console.log('the number is not an integer');
+        // Reset all stars
+        ratingStars.forEach(star => {
+          star.classList.remove('full-filled-star', 'half-filled-star');
+        });
 
-          if (Number(this.value) - i < 1) {
-            ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
-            console.log('Star is half filled. the number is not an integer');
+        // Fill stars up to the value limit
+        for (let i = 0; i < val; i++) {
+          if (!ratingStars[i]) break;
+
+          if (Number.isInteger(val)) {
+            ratingStars[i].classList.add('full-filled-star');
+          } else {
+            ratingStars[i].classList.add('full-filled-star');
+            // If we are looking at the fractional star (e.g., index 3 for a 3.5 rating)
+            if (val - i < 1) {
+              ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
+            }
           }
-
         }
 
+        // Update text readout (e.g., 4.5)
+        if (ratingReadout) {
+          ratingReadout.textContent = val.toFixed(1);
+        }
       }
 
-    });
+      // 2. INITIALIZE ON PAGE LOAD (For Editing Mode Data)
+      if (ratingInput) {
+        updateStars(ratingInput.value);
+      }
 
-    // Add this below your star-rating code to lock the numeric typing range
-    ratingInput.addEventListener('keyup', function () {
-      let numericValue = parseFloat(this.value);
+      // 3. STAR CLICK LOGIC: Setup click event listeners ONCE outside updateStars
+      ratingStars.forEach((star, index) => {
+        star.addEventListener('click', function () {
+          let starValue = index + 1; // e.g., click 3rd star = value 3
+          console.log('Star clicked! Setting value to:', starValue);
 
-      if (numericValue > 5) {
-        this.value = 5; // Instantly overrides numbers over 5 back down to 5
-        this.dispatchEvent(new Event('input')); // Forces your star system to recalculate
-      } else if (numericValue < 0) {
-        this.value = 0; // Instantly overrides negative numbers back up to 0
-        this.dispatchEvent(new Event('input'));
+          if (ratingInput) {
+            ratingInput.value = starValue; // Update input element value
+            ratingInput.dispatchEvent(new Event('input')); // Notify system of change
+            updateStars(starValue); // Redraw stars based on click selection
+          }
+        });
+      });
+
+      // 4. MANUAL TYPING INPUT LISTENERS
+      if (ratingInput) {
+        ratingInput.addEventListener('input', function () {
+          updateStars(this.value);
+        });
+
+        ratingInput.addEventListener('keyup', function () {
+          let numericValue = parseFloat(this.value);
+
+          if (numericValue > 5) {
+            this.value = 5;
+            this.dispatchEvent(new Event('input'));
+            updateStars(5);
+          } else if (numericValue < 0) {
+            this.value = 0;
+            this.dispatchEvent(new Event('input'));
+            updateStars(0);
+          }
+        });
       }
     });
+
+
+    
+
+
+
 
 
     // VS Code Logic ::::::::::::::::::::::::::::::::::::::::::
@@ -743,37 +808,47 @@
 
 
 
-    let brokerMinSpread = document.querySelector('input[name="brokerMinSpread"]');
-    brokerMinSpread.addEventListener('input', function () {
+let brokerMinSpread = document.querySelector('input[name="brokerMinSpread"]');
+if (brokerMinSpread) {
+  brokerMinSpread.addEventListener('input', function (e) {
+    // 1. If deleting, do absolutely nothing (let the user delete naturally)
+    if (e.inputType && e.inputType.startsWith('delete')) return;
 
-      if (this.value.length === 1) {
-        this.value = this.value.substring(0, 1) + ".";
-      }
+    // 2. Strip out everything except numbers and the dot
+    let clean = this.value.replace(/[^0-9.]/g, '');
+
+    // 3. If there is a number but no dot after the first digit, inject it
+    if (clean.length > 0 && !clean.includes('.')) {
+      clean = clean.charAt(0) + '.' + clean.slice(1);
+    }
+
+    this.value = clean;
+  });
+}
+
+let brokerLeverage = document.querySelector('input[name="brokerLeverage"]');
+if (brokerLeverage) {
+  brokerLeverage.addEventListener('input', function (e) {
+    // 1. If deleting, do absolutely nothing
+    if (e.inputType && e.inputType.startsWith('delete')) return;
+
+    // 2. Strip out everything except numbers and the colon
+    let clean = this.value.replace(/[^0-9:]/g, '');
+
+    // 3. If there is a number but no colon after the first digit, inject it
+    if (clean.length > 0 && !clean.includes(':')) {
+      clean = clean.charAt(0) + ':' + clean.slice(1);
+    }
+
+    this.value = clean;
+  });
+}
 
 
-      // }
-    })
-     let brokerLeverage = document.querySelector('input[name="brokerLeverage"]');
-    brokerLeverage.addEventListener('input', function () {
-
-      if (this.value.length === 1) {
-        this.value = this.value.substring(0, 1) + ":";
-      }
-
-
-      // }
-    })
 
     // ---- Additive UI helpers (do not affect form submission logic) ----
 
-    // Keep the numeric rating readout in sync with the input
-    const ratingReadout = document.getElementById('ratingReadout');
-    if (ratingReadout) {
-      ratingInput.addEventListener('input', function () {
-        const val = parseFloat(this.value);
-        ratingReadout.textContent = Number.isNaN(val) ? '0.0' : val.toFixed(1);
-      });
-    }
+
 
     // Show a live preview of the logo image if the URL resolves
     const brokerLogoInput = document.getElementById('brokerLogo');

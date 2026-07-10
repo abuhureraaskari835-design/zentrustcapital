@@ -4,7 +4,10 @@ const addEditbroker = require(path.join(rootdir, 'controllers', '/admin', 'addEd
 const express = require('express');
 
 const addEditbrokerRouter = express.Router();
-addEditbrokerRouter.get('/admin/addEditbroker', addEditbroker.addEditBrokerController);
-addEditbrokerRouter.post('/admin/addEditbroker', addEditbroker.addEditBrokerController);
+addEditbrokerRouter.get('/admin/add-broker', addEditbroker.getAddBrokerController);
+addEditbrokerRouter.post('/admin/add-broker', addEditbroker.postAddBrokerController);
+addEditbrokerRouter.get('/admin/edit-broker/:h', addEditbroker.getEditBrokerController);
+addEditbrokerRouter.post('/admin/edit-broker', addEditbroker.postEditBrokerController);
+addEditbrokerRouter.post('/admin/delete-broker/:h', addEditbroker.postDeleteBrokerController);
 
 module.exports = addEditbrokerRouter;

@@ -18,25 +18,20 @@ module.exports = class editAddBroker {
     }
 
     save() {
-        // editAddBroker.fetchAll((brokers)=>{
-        //     this.brokerId = Math.random().toString();
-        //     brokers.push(this);
-        //     fs.writeFile(dataFilePath, JSON.stringify(this), (err) => {
-        //     if (err) {
-        //         console.error('Error saving broker data:', err);
-        //     } else {
-        //         console.log('Broker data saved successfully.');
-        //     }
-        // });
-        // })
-        // let brokers = [];
 
         console.log('Save method executed');
         editAddBroker.fetchAll((brokers) => {
-            this.id = Math.random().toString(); // Generate a unique ID for the home
-            console.log('editAddBroker.fetchAll executed');
 
-            brokers.push(this);
+            if (this.id) { // edit broker cases
+                brokers = brokers.map(broker =>
+                    broker.id == this.id ? this : broker);
+                console.log('edit broker cases', this.id)
+            } else { // add broker case
+                console.log('add broker cases', this.id)
+
+                this.id = Math.random().toString();
+                brokers.push(this);
+            }
 
             fs.writeFile(dataFilePath, JSON.stringify(brokers), error => {
                 if (error) {
