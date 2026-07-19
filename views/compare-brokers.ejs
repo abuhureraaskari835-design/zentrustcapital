@@ -48,15 +48,10 @@
   }
 
   .compare-table .best {
-    color: var(--lightBlue-to-yellow);
-    color: var(--darkBlue-to-teal12);
-    color: var(--sage1);
+    color:var(--pages-green);
     font-weight: 700;
   }
 
-  .compare-table .best2 {
-    color: var(--lightBlue-to-yellow);
-}
   
 
   .check {
@@ -143,7 +138,7 @@
                 <input hidden="text" value="<%= broker.id %>">
               </td>
 
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col ' : '' %> best">
+              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
 
                 <div hidden class="broker-rating" data-rating="<%= broker.brokerRating %>"></div>
                 <div class="stars rating-stars" style="display: inline-block;">
@@ -163,7 +158,7 @@
 
               <td>Min Deposit</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col ' : '' %> best2 best">
+              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
                 $<%= broker.brokerMinDeposit %>
               </td>
               <% }) %>
@@ -171,14 +166,14 @@
             <tr>
               <td>Max Leverage</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col ' : '' %> best2 best">
+              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
                 <%= broker.brokerLeverage %></td>
               <% }) %>
             </tr>
             <tr>
               <td>Min Spread (EUR/USD)</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col ' : '' %> best2 best">
+              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
                 <%= broker.brokerMinSpread %>
                 pips</td>
               <% }) %>
@@ -301,7 +296,13 @@
           console.log('The rating number is a whole integer:', rating);
 
           // Add the full-star styling class to the star at the current loop index 'i'
+          // if(`<%= editAddBroker.brokerEditorsPick %>`){
+          // ratingStars[i].classList.add('compare-full-filled-star');
+
+          // }else{
           ratingStars[i].classList.add('full-filled-star');
+
+          // }
 
         } else {
           // If the number contains decimals (e.g., 0.6 or 4.5), execute this fallback branch
