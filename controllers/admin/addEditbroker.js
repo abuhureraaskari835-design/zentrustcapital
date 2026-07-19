@@ -26,7 +26,10 @@ exports.postAddBrokerController = (req, res, next) => {
         req.body.brokerTags,
         req.body.brokerLeverage,
         req.body.brokerMinDeposit,
-        req.body.brokerMinSpread
+        req.body.brokerMinSpread,
+        req.body.commissionLot,
+        req.body.welcomeBonus,
+
     );
     broker.save();
 };
@@ -85,6 +88,10 @@ exports.postEditBrokerController = (req, res, next) => {
         req.body.brokerLeverage,
         req.body.brokerMinDeposit,
         req.body.brokerMinSpread,
+        req.body.commissionLot,
+        req.body.welcomeBonus,
+        
+        
     );
     broker.id = req.body.brokerId;
     console.log(req.body.brokerId)

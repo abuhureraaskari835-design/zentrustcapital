@@ -4,7 +4,7 @@ const fs = require('fs');
 const dataFilePath = path.join(rootdir, 'data', 'brokers.json');
 
 module.exports = class editAddBroker {
-    constructor(brokerDataTags, brokerName, brokerEditorsPick, brokerLogo, brokerDescription, brokerRating, brokerTags, brokerLeverage, brokerMinDeposit, brokerMinSpread) {
+    constructor(brokerDataTags, brokerName, brokerEditorsPick, brokerLogo, brokerDescription, brokerRating, brokerTags, brokerLeverage, brokerMinDeposit, brokerMinSpread, commissionLot, welcomeBonus) {
         this.brokerDataTags = brokerDataTags;
         this.brokerName = brokerName;
         this.brokerEditorsPick = brokerEditorsPick;
@@ -15,6 +15,10 @@ module.exports = class editAddBroker {
         this.brokerLeverage = brokerLeverage;
         this.brokerMinDeposit = brokerMinDeposit;
         this.brokerMinSpread = brokerMinSpread;
+        this.commissionLot = commissionLot;
+        this.welcomeBonus = welcomeBonus;
+        
+        
     }
 
     save() {

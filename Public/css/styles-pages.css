@@ -936,19 +936,20 @@ h3 {
 /* rating code start */
 
 .stars {
-  color: var(--pages-text2);
+color: var(--mist2);
   font-size: 0.9rem;
   letter-spacing: 2px;
   margin: 4px 0;
 }
 
 .full-filled-star {
-  color: var(--pages-gold);
+  color: var(--lightBlue-to-yellow);
   /* border: 1px solid var(--pages-gold); */
 }
 
 .half-filled-star {
-  color: var(--pages-text2);
+  color: var(--mist2);
+
   /* 1. Base right side color (empty grey) */
   position: relative;
   display: inline-block;
@@ -975,7 +976,7 @@ h3 {
   -webkit-mask-clip: text;
 
   /* 7. The filled overlay color (gold) */
-  color: var(--pages-gold);
+  color: var(--lightBlue-to-yellow);
 
   z-index: 1;
   /* 8. Layers the gold half-star directly on top */

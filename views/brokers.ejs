@@ -19,6 +19,9 @@
 
   .badge-gold {
     margin-left: 8px;
+        color: var(--darkBlue-to-teal12);
+    background: var(--hero-label-bg);
+    border: 1px solid var(--hero-label-border);
   }
 
   .filter-bar {
@@ -308,6 +311,14 @@
             console.log('Star index matches the decimal remainder. Styled as half-filled.');
           }
         }
+      }
+    });
+
+
+
+    document.querySelectorAll('.badge-gold').forEach(badge => {
+      if (badge.textContent.trim() === '') {
+        badge.style.display = 'none';
       }
     });
   </script>
