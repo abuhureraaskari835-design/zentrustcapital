@@ -5,7 +5,7 @@ const express = require('express');
 
 const brokerPageRouter = express.Router();
 brokerPageRouter.get('/brokers', getBrokerPage.brokerPageController);
-brokerPageRouter.get('/broker-review/:j', getBrokerPage.readMoreBrokerPageController);
+brokerPageRouter.get('/brokers/regulated/:j', getBrokerPage.regulatedBrokerPageController);
 
 
 
