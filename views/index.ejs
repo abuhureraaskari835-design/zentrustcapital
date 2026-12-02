@@ -47,18 +47,22 @@
       <p class="hero-desc">ZEN TRUST CAPITAL connects elite traders with the world's finest brokers, cutting-edge market
         intelligence, and a community built for lasting success.</p>
       <div class="hero-btns">
-        <a href="/open-account" class="btn-hero-main">Open Free Account <span class="btn-arrow">→</span></a>
-        <a href="/brokers" class="btn-hero-out">Explore Brokers <span class="btn-arrow">→</span></a>
+        <a href="<%= basePath %>/open-account" class="btn-hero-main">Open Free Account <span class="btn-arrow">→</span></a>
+        <a href="<%= basePath %>/brokers" class="btn-hero-out">Explore Brokers <span class="btn-arrow">→</span></a>
       </div>
       <div class="hero-kpis">
-        <div class="kpi-pill"><span class="kpi-ico">⚡</span><span class="kpi-val">1:2000</span><span class="kpi-lbl">Max
-            Leverage</span></div>
-        <div class="kpi-pill"><span class="kpi-ico">💰</span><span class="kpi-val">$1</span><span class="kpi-lbl">Min
-            Deposit</span></div>
-        <div class="kpi-pill"><span class="kpi-ico">📊</span><span class="kpi-val">50+</span><span
-            class="kpi-lbl">Pairs</span></div>
-        <div class="kpi-pill"><span class="kpi-ico">🛡️</span><span class="kpi-val">FCA</span><span
-            class="kpi-lbl">Regulated</span></div>
+        <a href="<%= basePath %>/compare-brokers/max-leverage/1:2000" class="kpi-pill"><span class="kpi-ico">⚡</span><span
+            class="kpi-val">1:2000</span><span class="kpi-lbl">Max
+            Leverage</span></a>
+        <a href="<%= basePath %>/compare-brokers/min-deposit/$1" class="kpi-pill"><span class="kpi-ico">💰</span><span
+            class="kpi-val">$1</span><span class="kpi-lbl">Min
+            Deposit</span>
+        </a>
+        <a href="<%= basePath %>/brokers/regulated/FCA-Cysec-ASIC" class="kpi-pill"><span class="kpi-ico">📊</span><span
+            class="kpi-val">50+</span><span class="kpi-lbl">Pairs</span></a>
+        <a href="<%= basePath %>/brokers/regulated/FCA" class="kpi-pill"><span class="kpi-ico">🛡️</span><span
+            class="kpi-val">FCA</span><span class="kpi-lbl">Regulated</span>
+        </a>
       </div>
     </div>
     <div class="hero-visual">
@@ -127,34 +131,34 @@
 
   <!-- ═══════════ FEATURE BAND -->
   <div class="feature-band sr">
-    <div class="fb-item">
+    <a href="<%= basePath %>/compare-brokers/max-leverage/1:2000" class="fb-item">
       <div class="fb-ico-box">⚡</div>
       <div>
         <div class="fb-title">Up to 1:2000 Leverage</div>
         <div class="fb-sub">Maximum market exposure</div>
       </div>
-    </div>
-    <div class="fb-item">
+    </a>
+    <a href="<%= basePath %>/compare-brokers/data-tags/Instant-withdrawal" class="fb-item">
       <div class="fb-ico-box">💸</div>
       <div>
         <div class="fb-title">Same-Day Withdrawals</div>
         <div class="fb-sub">Instant fund access</div>
       </div>
-    </div>
-    <div class="fb-item">
+    </a>
+    <a href="<%= basePath %>/compare-brokers/data-tags/welcome-bonus" class="fb-item">
       <div class="fb-ico-box">🎁</div>
       <div>
         <div class="fb-title">$500 Welcome Bonus</div>
         <div class="fb-sub">For new accounts</div>
       </div>
-    </div>
-    <div class="fb-item">
+    </a>
+    <a href="<%= basePath %>/contact" class="fb-item">
       <div class="fb-ico-box">🌐</div>
       <div>
         <div class="fb-title">24/7 Live Support</div>
         <div class="fb-sub">Always here for you</div>
       </div>
-    </div>
+    </a>
   </div>
 
   <!-- ═══════════ WHY US -->
@@ -166,26 +170,26 @@
         <p class="sec-sub">Every broker on our platform is rigorously vetted, every review independently verified. We
           put your success first — always.</p>
         <div class="why-cards-grid">
-          <div class="why-card sr" data-delay="1">
+          <a href="<%= basePath %>/brokers/regulated/FCA-Cysec-ASIC" class="why-card sr" data-delay="1">
             <div class="wc-ico t">🔒</div>
             <h4>Regulated Brokers Only</h4>
             <p>FCA, CySEC, ASIC oversight. Your capital is always segregated and protected.</p>
-          </div>
+          </a>
           <div class="why-card sr" data-delay="2">
             <div class="wc-ico g">📊</div>
             <h4>Expert Daily Analysis</h4>
             <p>Professional signals and market insights delivered every morning before open.</p>
           </div>
-          <div class="why-card sr" data-delay="3">
+          <a href="<%= basePath %>/education" class="why-card sr" data-delay="3">
             <div class="wc-ico t">🎓</div>
             <h4>Complete Education</h4>
             <p>From first trade to advanced strategy — our free courses cover everything.</p>
-          </div>
-          <div class="why-card sr" data-delay="4">
+          </a>
+          <a href="<%= basePath %>/ib-program" class="why-card sr" data-delay="4">
             <div class="wc-ico g">💰</div>
             <h4>IB Commissions</h4>
             <p>Earn up to $15/lot with our industry-leading partnership program.</p>
-          </div>
+          </a>
         </div>
       </div>
       <div class="sr-r">
@@ -227,13 +231,20 @@
           success.</p>
       </div>
       <div class="broker-filters">
-        <div class="bfil on" onclick="setFil(this)">All</div>
-        <div class="bfil" onclick="setFil(this)">ECN</div>
-        <div class="bfil" onclick="setFil(this)">Standard</div>
-        <div class="bfil" onclick="setFil(this)">Crypto</div>
+        <div class="bfil on">All</div>
+        <div class="bfil">ECN</div>
+        <div class="bfil">Standard</div>
+        <div class="bfil">Crypto</div>
       </div>
     </div>
-    <div class="broker-grid" id="brokerGrid"></div>
+    <!-- 1. The container where the brokers will be injected by JavaScript -->
+<div class="broker-grid" id="brokerGrid"></div>
+
+<!-- 2. SECURE NATIVE DATA BLOCK: Safely dumps the server array into a non-executable block -->
+<script id="index-brokers-payload" type="application/json">
+  <%- JSON.stringify(editAddBroker || []) %>
+</script>
+
   </section>
 
   <!-- ═══════════ MARKET OVERVIEW -->
@@ -413,8 +424,8 @@
       <p>Join 50,000+ traders who trust ZEN TRUST CAPITAL. Open a free account in minutes and begin trading with the
         world's best brokers.</p>
       <div class="cta-btns">
-        <a href="/open-account" class="btn-hero-main">🚀 Open Free Account <span class="btn-arrow">→</span></a>
-        <a href="/contact" class="btn-hero-out">📞 Talk to an Expert <span class="btn-arrow">→</span></a>
+        <a href="<%= basePath %>/open-account" class="btn-hero-main">🚀 Open Free Account <span class="btn-arrow">→</span></a>
+        <a href="<%= basePath %>/contact" class="btn-hero-out">📞 Talk to an Expert <span class="btn-arrow">→</span></a>
       </div>
     </div>
   </section>
@@ -423,43 +434,13 @@
   <%- include('partials/footer') %>
   <script src="/js/script.js"></script>
 
-<script src="/js/theme.js"></script>
-<script>
+  <script src="/js/theme.js"></script>
   
-  function setFil(el) {
-  document.querySelectorAll('.bfil').forEach(e => e.classList.remove('on'));
-  el.classList.add('on');
-  console.log(el.innerHTML);
-  let bkCard = document.querySelectorAll('.bk-card');
-  console.log(bkCard.length);
 
-bkCard.forEach(bkCardElement => {
+<!-- 3. Link your clean static public asset at the bottom of the page -->
+<script src="/js/home.js"></script>
 
-    let chips = bkCardElement.querySelectorAll('.bk-chip');
-let chipArray = ["all"];
-  // console.log(chips);
-chips.forEach(chipsElement => {
-  chipArray.push(chipsElement.innerHTML.toLocaleLowerCase());
-  console.log(chipArray);
-
-if (chipArray.includes(el.innerHTML.toLocaleLowerCase())) {
-    bkCardElement.style.display = "initial";
-  }else{
-    bkCardElement.style.display = "none";
-
-  }
-
-});
-
-
-  });
-
-  
-  
-  
-}
-</script>
-
+  </div>
 </body>
 
 </html>

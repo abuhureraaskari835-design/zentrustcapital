@@ -1262,7 +1262,7 @@ nav.main .drop-parent span::after {
   padding: 12px 14px;
   border-radius: var(--r10);
   transition: background .2s;
-  cursor: default;
+  cursor: pointer;
 }
 
 .fb-item:hover {
@@ -1418,7 +1418,7 @@ section {
   border-radius: var(--r14);
   padding: 20px;
   transition: all .3s;
-  cursor: default;
+  cursor: pointer;
   /* box-shadow: var(--shadow-card); */
 }
 

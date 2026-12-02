@@ -3,510 +3,172 @@
 <link rel="stylesheet" href="/css/styles-pages.css">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="stylesheet" href="/css/header.css">
+<link rel="stylesheet" href="/css/broker-review.css">
 
-<style>
-  .review-layout {
-    display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 32px;
-  }
-
-  @media(max-width:900px) {
-    .review-layout {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .sticky-sidebar {
-    position: sticky;
-    top: 90px;
-    height: fit-content;
-  }
-
-  .score-circle {
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: conic-gradient(var(--text3) calc(var(--pages-pct) * 3.6deg), var(--pages-bg4) 0);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--pages-font-display);
-    font-size: 1.5rem;
-    font-weight: 800;
-    position: relative;
-    margin: 0 auto 12px;
-  }
-
-  .score-circle::before {
-    content: '';
-    position: absolute;
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    background: var(--pages-bg3);
-  }
-
-  .score-circle span {
-    position: relative;
-    z-index: 1;
-  }
-
-  .score-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-
-  .score-bar {
-    flex: 1;
-    height: 6px;
-    background: var(--pages-bg4);
-    border-radius: 3px;
-    margin: 0 12px;
-    overflow: hidden;
-  }
-
-  .score-fill {
-    height: 100%;
-    background: var(--text3);
-    border-radius: 3px;
-  }
-
-  .pros-cons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .pros-list li,
-  .cons-list li {
-    font-size: 0.88rem;
-    color: var(--pages-text2);
-    padding: 6px 0;
-    display: flex;
-    gap: 8px;
-  }
-
-  .pros-list li::before {
-    content: '✓';
-    color: var(--pages-green);
-    font-weight: 700;
-  }
-
-  .cons-list li::before {
-    content: '✗';
-    color: var(--pages-red);
-    font-weight: 700;
-  }
-
-  .review-section {
-    margin-bottom: 40px;
-  }
-
-  .review-section h3 {
-    font-family: var(--pages-font-display);
-    margin-bottom: 16px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--pages-border);
-  }
-
-  .spec-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .spec-item {
-    background: var(--pages-bg3);
-    border: 1px solid var(--pages-border);
-    border-radius: 10px;
-    padding: 16px;
-  }
-
-  .spec-item label {
-    font-size: 0.75rem;
-    color: var(--pages-text3);
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .spec-item strong {
-    font-family: var(--pages-font-display);
-    font-size: 1.1rem;
-  }
-
-  .broker-header-flex {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .broker-logo {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
-    background: var(--pages-bg4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--pages-font-display);
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--pages-gold);
-  }
-
-  .broker-title-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .broker-subtitle-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 8px;
-  }
-
-  .verdict-card {
-    background: var(--footer-bg);
-    border-color: var(--footer-border);
-    margin-bottom: 32px;
-  }
-
-  .verdict-title {
-    color: var(--text3);
-    font-family: var(--pages-font-display);
-  }
-
-  .verdict-text {
-    color: var(--pages-text);
-    margin-top: 10px;
-    line-height: 1.8;
-  }
-
-  .pros-header {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--pages-green);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .cons-header {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--pages-red);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .score-label {
-    font-size: 0.88rem;
-    width: 140px;
-  }
-
-  .score-value {
-    font-size: 0.88rem;
-    color: var(--text3);
-    font-weight: 700;
-  }
-
-  .overall-score-label {
-    font-size: 0.82rem;
-    color: var(--pages-text3);
-  }
-
-  .stars-margin {
-    margin: 8px 0;
-  }
-
-  .cta-button {
-    justify-content: center;
-    margin-top: 16px;
-  }
-
-  .risk-warning {
-    font-size: 0.75rem;
-    color: var(--pages-text3);
-    margin-top: 10px;
-  }
-
-  .quick-facts-title {
-    font-family: var(--pages-font-display);
-    margin-bottom: 14px;
-  }
-
-  .quick-fact-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.86rem;
-  }
-
-  .sticky-sidebar>.card {
-    text-align: center;
-    margin-bottom: 16px;
-  }
-
-  /* NEW: replaced inline styles */
-
-  .review-title {
-    font-size: 2rem;
-  }
-
-  .review-rating-text {
-    color: var(--pages-text2);
-    font-size: 0.9rem;
-  }
-
-  .score-fill-safety {
-    width: 98%;
-  }
-
-  .score-fill-fees {
-    width: 96%;
-  }
-
-  .score-fill-withdrawal {
-    width: 100%;
-  }
-
-  .score-fill-platforms {
-    width: 88%;
-  }
-
-  .score-fill-support {
-    width: 90%;
-  }
-
-  .score-row-last {
-    margin-bottom: 0;
-  }
-
-  .quick-facts-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .strong-tag>span {
-    margin-right: 2px;
-  }
-</style>
 </head>
 
 <body>
+
   <%- include('partials/header') %>
 
-
-
   <div class="page-wrapper">
-    <div class="page-header">
-      <div class="container">
-        <div class="breadcrumb">
-          <a href="/">Home</a><span>/</span>
-          <a href="/brokers">Brokers</a><span>/</span>
-          <span><%= editAddBroker.brokerName %> Review</span>
-        </div>
 
-        <div class="broker-header-flex">
-          <div class="broker-logo"><%= editAddBroker.brokerLogo %></div>
+    <% if (!broker) { %>
 
-          <div>
-            <div class="broker-title-row">
-              <h1 class="review-title"><%= editAddBroker.brokerName %> 2026</h1>
-              <span class="badge badge-gold"><%= editAddBroker.brokerEditorsPick %></span>
-              <span class="badge badge-green">Regulated</span>
-            </div>
-
-            <div class="broker-subtitle-row">
-              <div hidden class="broker-rating" data-rating="<%= editAddBroker.brokerRating %>"></div>
-              <div class="stars rating-stars">
-                <span class="star">★</span>
-                <span class="star">★</span>
-                <span class="star">★</span>
-                <span class="star">★</span>
-                <span class="star">★</span>
-              </div>
-              <span class="review-rating-text"><%= editAddBroker.brokerRating %>/5.0 — Based on 2,400+ reviews</span>
-            </div>
+      <div class="page-header">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="<%= basePath %>/">Home</a>
+            <span>/</span>
+            <a href="<%= basePath %>/brokers">Brokers</a>
+            <span>/</span>
+            <span>Broker Review</span>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <section class="section">
-      <div class="container">
-        <div class="review-layout">
+          <div class="broker-header-flex">
+            <div>
+              <h1 class="review-title">
+                Brokers Review
+              </h1>
 
-          <!-- Main content -->
-          <div>
-
-            <div class="card verdict-card">
-              <h3 class="verdict-title">⚡ ZEN TRUST CAPITAL Verdict</h3>
-              <p class="verdict-text">
-                Exness is our #1 rated broker for Pakistani traders. With a $1 minimum deposit, instant withdrawals to
-                JazzCash and Easypaisa, ultra-tight spreads from 0.0 pips, and up to 1:2000 leverage, it sets the
-                industry standard. FCA and CySEC regulated. We have personally verified the withdrawal process and can
-                confirm same-day payouts.
+              <p class="review-rating-text">
+                Explore our broker reviews.
               </p>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="review-section">
-              <h3>📋 Key Specifications</h3>
-              <div class="spec-grid">
-                <div class="spec-item"><label>Min Deposit</label><strong
-                    class="text-gold">$<%= editAddBroker.brokerMinDeposit %></strong></div>
-                <div class="spec-item"><label>Max Leverage</label><strong
-                    class="text-gold"><%= editAddBroker.brokerLeverage %></strong></div>
-                <div class="spec-item"><label>Min Spread</label><strong
-                    class="text-green"><%= editAddBroker.brokerMinSpread %>
-                    pips</strong></div>
-                <div class="spec-item"><label>Commission</label><strong>$3.5/lot</strong></div>
-                <div class="spec-item"><label>Regulation</label>
-                  <strong class="strong-tag">
-                    <span>
-                      <% editAddBroker.brokerTags.forEach(tag => { %>
-                      <%= tag %>
-                    </span>
-                    <% }) %>
-                  </strong>
-                </div>
-                <div class="spec-item"><label>Platforms</label><strong>MT4, MT5</strong></div>
-                <div class="spec-item"><label>Founded</label><strong>2008</strong></div>
-                <div class="spec-item"><label>Withdrawals</label><strong class="text-green">Instant</strong></div>
-                <div class="spec-item"><label>Islamic Account</label><strong class="text-green">✓ Yes</strong></div>
-              </div>
-            </div>
+    <% } else { %>
 
-            <div class="review-section">
-              <h3>✅ Pros & Cons</h3>
-              <div class="card pros-cons">
-                <div>
-                  <div class="pros-header">Pros</div>
-                  <ul class="pros-list">
-                    <li>Ultra-low $<%= editAddBroker.brokerMinDeposit %> minimum deposit</li>
-                    <li>Instant same-day withdrawals</li>
-                    <li>Spreads from <%= editAddBroker.brokerMinSpread %> pips on Standard</li>
-                    <li>Up to <%= editAddBroker.brokerLeverage %> leverage</li>
-                    <li class="strong-tag">
-                        <% editAddBroker.brokerTags.forEach(tag => { %>
-                      <span>
+      <!-- =========================================================
+           PAGE HEADER
+      ========================================================== -->
 
-                        <%= tag %>
-                      </span>
-                      <% }) %>
-                    regulated
-                    </li>
-                    <li>Islamic swap-free accounts</li>
-                    <li>24/7 customer support in Urdu</li>
-                  </ul>
-                </div>
+      <div class="page-header">
 
-                <div>
-                  <div class="cons-header">Cons</div>
-                  <ul class="cons-list">
-                    <li>No welcome bonus offered</li>
-                    <li>Limited research tools</li>
-                    <li>Pro account needs $200 min</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
+        <div class="container">
 
-            <div class="review-section">
-              <h3>📊 Category Ratings</h3>
-              <div class="card">
+          <div class="breadcrumb">
 
-                <div class="score-row">
-                  <span class="score-label">Regulation & Safety</span>
-                  <div class="score-bar">
-                    <div class="score-fill score-fill-safety"></div>
-                  </div>
-                  <span class="score-value">9.8</span>
-                </div>
+            <a href="<%= basePath %>/">Home</a>
 
-                <div class="score-row">
-                  <span class="score-label">Spreads & Fees</span>
-                  <div class="score-bar">
-                    <div class="score-fill score-fill-fees"></div>
-                  </div>
-                  <span class="score-value">9.6</span>
-                </div>
+            <span>/</span>
 
-                <div class="score-row">
-                  <span class="score-label">Deposit & Withdrawal</span>
-                  <div class="score-bar">
-                    <div class="score-fill score-fill-withdrawal"></div>
-                  </div>
-                  <span class="score-value">10.0</span>
-                </div>
+            <a href="<%= basePath %>/brokers">Brokers</a>
 
-                <div class="score-row">
-                  <span class="score-label">Trading Platforms</span>
-                  <div class="score-bar">
-                    <div class="score-fill score-fill-platforms"></div>
-                  </div>
-                  <span class="score-value">8.8</span>
-                </div>
+            <span>/</span>
 
-                <div class="score-row score-row-last">
-                  <span class="score-label">Customer Support</span>
-                  <div class="score-bar">
-                    <div class="score-fill score-fill-support"></div>
-                  </div>
-                  <span class="score-value">9.0</span>
-                </div>
-
-              </div>
-            </div>
+            <span>
+              <%= broker.brokerName %> Review
+            </span>
 
           </div>
 
-          <!-- Sidebar -->
-          <div class="sticky-sidebar">
 
-            <div class="card">
-              <div class="score-circle"><span><%= editAddBroker.brokerRating %></span></div>
-              <div class="overall-score-label">Overall Score</div>
-              <div class="stars rating-stars stars-margin">
-                <span class="star">★</span>
-                <span class="star">★</span>
-                <span class="star">★</span>
-                <span class="star">★</span>
-                <span class="star">★</span>
-              </div>
-              <a href="/open-account" class="btn-primary w-full cta-button">Open Exness Account</a>
-              <p class="risk-warning">Risk Warning: CFDs are complex instruments.</p>
+          <div class="broker-header-flex">
+
+            <!-- Broker Logo -->
+
+            <div class="broker-logo">
+
+              <% if (
+                broker.brokerLogo &&
+                (
+                  broker.brokerLogo.startsWith("http://") ||
+                  broker.brokerLogo.startsWith("https://")
+                )
+              ) { %>
+
+                <img
+                  src="<%= broker.brokerLogo %>"
+                  alt="<%= broker.brokerName %> logo"
+                  class="broker-logo-image"
+                >
+
+              <% } else if (broker.brokerLogo) { %>
+
+                <%= broker.brokerLogo %>
+
+              <% } else { %>
+
+                <span>
+                  <%= broker.brokerName.charAt(0).toUpperCase() %>
+                </span>
+
+              <% } %>
+
             </div>
 
-            <div class="card">
-              <h4 class="quick-facts-title">Quick Facts</h4>
 
-              <div class="quick-facts-list">
-                <div class="quick-fact-row"><span class="text-muted">Min
-                    Deposit</span><strong>$<%= editAddBroker.brokerMinDeposit %></strong></div>
-                <div class="quick-fact-row"><span class="text-muted">Max Leverage</span><strong
-                    class="text-gold"><%= editAddBroker.brokerLeverage %></strong></div>
-                <div class="quick-fact-row"><span class="text-muted">Platforms</span><strong>MT4, MT5</strong></div>
-                <div class="quick-fact-row">
-                  <span class="text-muted">Regulation</span>
-                  <strong class="strong-tag">
-                    <span>
-                      <% editAddBroker.brokerTags.forEach(tag => { %>
-                      <%= tag %>
-                    </span>
-                    <% }) %>
-                  </strong>
+            <div>
+
+              <div class="broker-title-row">
+
+                <h1 class="review-title">
+
+                  <%= broker.brokerName %>
+
+                  <% if (foundedYear) { %>
+                    <%= foundedYear %>
+                  <% } %>
+
+                </h1>
+
+
+                <% if (broker.brokerPick) { %>
+
+                  <span class="badge badge-gold">
+                    <%= broker.brokerPick %>
+                  </span>
+
+                <% } %>
+
+
+                <% if (isRegulated) { %>
+
+                  <span class="badge badge-green">
+                    Regulated
+                  </span>
+
+                <% } %>
+
+              </div>
+
+
+              <div class="broker-subtitle-row">
+
+                <!-- Rating value is supplied by controller -->
+                <div
+                  class="broker-rating"
+                  data-rating="<%= broker.brokerRating %>"
+                  hidden>
                 </div>
-                <div class="quick-fact-row"><span class="text-muted">Local Payments</span><strong
-                    class="text-green">✓</strong></div>
+
+
+                <!-- JavaScript only handles visual stars -->
+
+                <div
+                  class="stars rating-stars"
+                  aria-label="Broker rating <%= broker.brokerRating %> out of 5">
+
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+
+                </div>
+
+
+                <span class="review-rating-text">
+
+                  <%= broker.brokerRating %>/5.0
+
+                  — Based on 2,400+ reviews
+
+                </span>
+
               </div>
 
             </div>
@@ -514,88 +176,677 @@
           </div>
 
         </div>
+
       </div>
-    </section>
+
+
+      <!-- =========================================================
+           MAIN REVIEW CONTENT
+      ========================================================== -->
+
+      <section class="section">
+
+        <div class="container">
+
+          <div class="review-layout">
+
+
+            <!-- =====================================================
+                 MAIN CONTENT
+            ====================================================== -->
+
+            <div>
+
+
+              <!-- VERDICT -->
+
+              <div class="card verdict-card">
+
+                <h3 class="verdict-title">
+                  ⚡ ZEN TRUST CAPITAL Verdict
+                </h3>
+
+                <p class="verdict-text">
+
+                  <%= broker.DeatiledBrokerDescription ||
+                      broker.brokerHeading ||
+                      "No detailed review is available yet." %>
+
+                </p>
+
+              </div>
+
+
+              <!-- =================================================
+                   KEY SPECIFICATIONS
+              ================================================== -->
+
+              <div class="review-section">
+
+                <h3>
+                  📋 Key Specifications
+                </h3>
+
+
+                <div class="spec-grid">
+
+
+                  <!-- Minimum Deposit -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Min Deposit
+                    </label>
+
+                    <strong class="text-gold">
+
+                      $<%= broker.brokerMinDeposit || 0 %>
+
+                    </strong>
+
+                  </div>
+
+
+                  <!-- Leverage -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Max Leverage
+                    </label>
+
+                    <strong class="text-gold">
+
+                      <%= broker.brokerLeverage || "N/A" %>
+
+                    </strong>
+
+                  </div>
+
+
+                  <!-- Spread -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Min Spread
+                    </label>
+
+                    <strong class="text-green">
+
+                      <%= broker.brokerMinSpread || 0 %>
+                      pips
+
+                    </strong>
+
+                  </div>
+
+
+                  <!-- Commission -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Commission
+                    </label>
+
+                    <strong>
+
+                      $<%= broker.commissionLot || 0 %>/lot
+
+                    </strong>
+
+                  </div>
+
+
+                  <!-- Regulation -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Regulation
+                    </label>
+
+                    <strong class="strong-tag">
+
+                      <% if (regulationTags.length > 0) { %>
+
+                        <%= regulationTags.join(", ") %>
+
+                      <% } else { %>
+
+                        N/A
+
+                      <% } %>
+
+                    </strong>
+
+                  </div>
+
+
+                  <!-- Platforms -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Platforms
+                    </label>
+
+                    <strong>
+
+                      <% if (platforms.length > 0) { %>
+
+                        <%= platforms.join(", ") %>
+
+                      <% } else { %>
+
+                        N/A
+
+                      <% } %>
+
+                    </strong>
+
+                  </div>
+
+
+                  <!-- Founded -->
+
+                  <% if (foundedYear) { %>
+
+                    <div class="spec-item">
+
+                      <label>
+                        Founded
+                      </label>
+
+                      <strong>
+                        <%= foundedYear %>
+                      </strong>
+
+                    </div>
+
+                  <% } %>
+
+
+                  <!-- Withdrawals -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Withdrawals
+                    </label>
+
+                    <strong class="text-green">
+
+                      <% if (
+                        broker.brokerDataTags &&
+                        broker.brokerDataTags.includes(
+                          "Instant-withdrawal"
+                        )
+                      ) { %>
+
+                        Instant
+
+                      <% } else { %>
+
+                        No Instant
+
+                      <% } %>
+
+                    </strong>
+
+                  </div>
+
+
+                  <!-- Islamic Account -->
+
+                  <div class="spec-item">
+
+                    <label>
+                      Islamic Account
+                    </label>
+
+                    <strong class="text-green">
+
+                      <% if (
+                        broker.brokerDataTags &&
+                        broker.brokerDataTags.includes(
+                          "Islamic-Account"
+                        )
+                      ) { %>
+
+                        ✓ Yes
+
+                      <% } else { %>
+
+                        ✗ No
+
+                      <% } %>
+
+                    </strong>
+
+                  </div>
+
+
+                </div>
+
+              </div>
+
+
+              <!-- =================================================
+                   PROS & CONS
+              ================================================== -->
+
+              <div class="review-section">
+
+                <h3>
+                  ✅ Pros & Cons
+                </h3>
+
+
+                <div class="card pros-cons">
+
+
+                  <!-- PROS -->
+
+                  <div>
+
+                    <div class="pros-header">
+                      Pros
+                    </div>
+
+
+                    <ul class="pros-list">
+
+                      <% pros.forEach((pro) => { %>
+
+                        <li>
+                          <%= pro %>
+                        </li>
+
+                      <% }) %>
+
+                    </ul>
+
+                  </div>
+
+
+                  <!-- CONS -->
+
+                  <div>
+
+                    <div class="cons-header">
+                      Cons
+                    </div>
+
+
+                    <ul class="cons-list">
+
+                      <% cons.forEach((con) => { %>
+
+                        <li>
+                          <%= con %>
+                        </li>
+
+                      <% }) %>
+
+                    </ul>
+
+                  </div>
+
+
+                </div>
+
+              </div>
+
+
+              <!-- =================================================
+                   CATEGORY RATINGS
+              ================================================== -->
+
+              <div class="review-section">
+
+                <h3>
+                  📊 Category Ratings
+                </h3>
+
+
+                <div class="card">
+
+
+                  <!-- SAFETY -->
+
+                  <div class="score-row">
+
+                    <span class="score-label">
+                      Regulation & Safety
+                    </span>
+
+                    <div class="score-bar">
+
+                      <div
+                        class="score-fill"
+                        style="width: <%= scores.safety * 10 %>%;">
+                      </div>
+
+                    </div>
+
+                    <span class="score-value">
+                      <%= scores.safety %>
+                    </span>
+
+                  </div>
+
+
+                  <!-- FEES -->
+
+                  <div class="score-row">
+
+                    <span class="score-label">
+                      Spreads & Fees
+                    </span>
+
+                    <div class="score-bar">
+
+                      <div
+                        class="score-fill"
+                        style="width: <%= scores.fees * 10 %>%;">
+                      </div>
+
+                    </div>
+
+                    <span class="score-value">
+                      <%= scores.fees %>
+                    </span>
+
+                  </div>
+
+
+                  <!-- FUNDING -->
+
+                  <div class="score-row">
+
+                    <span class="score-label">
+                      Deposit & Withdrawal
+                    </span>
+
+                    <div class="score-bar">
+
+                      <div
+                        class="score-fill"
+                        style="width: <%= scores.funding * 10 %>%;">
+                      </div>
+
+                    </div>
+
+                    <span class="score-value">
+                      <%= scores.funding %>
+                    </span>
+
+                  </div>
+
+
+                  <!-- PLATFORMS -->
+
+                  <div class="score-row">
+
+                    <span class="score-label">
+                      Trading Platforms
+                    </span>
+
+                    <div class="score-bar">
+
+                      <div
+                        class="score-fill"
+                        style="width: <%= scores.platforms * 10 %>%;">
+                      </div>
+
+                    </div>
+
+                    <span class="score-value">
+                      <%= scores.platforms %>
+                    </span>
+
+                  </div>
+
+
+                  <!-- SUPPORT -->
+
+                  <div class="score-row score-row-last">
+
+                    <span class="score-label">
+                      Customer Support
+                    </span>
+
+                    <div class="score-bar">
+
+                      <div
+                        class="score-fill"
+                        style="width: <%= scores.support * 10 %>%;">
+                      </div>
+
+                    </div>
+
+                    <span class="score-value">
+                      <%= scores.support %>
+                    </span>
+
+                  </div>
+
+
+                </div>
+
+              </div>
+
+
+            </div>
+
+
+            <!-- =====================================================
+                 SIDEBAR
+            ====================================================== -->
+
+            <div class="sticky-sidebar">
+
+
+              <!-- OVERALL SCORE -->
+
+              <div class="card">
+
+                <div
+                  class="score-circle"
+                  style="--pages-pct: <%= Number(broker.brokerRating || 0) * 20 %>;"
+                >
+
+                  <span>
+                    <%= broker.brokerRating || 0 %>
+                  </span>
+
+                </div>
+
+
+                <div class="overall-score-label">
+
+                  Overall Score
+
+                </div>
+
+
+                <div
+                  class="stars rating-stars stars-margin"
+                  aria-label="Broker rating <%= broker.brokerRating %> out of 5">
+
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+
+                </div>
+
+
+                <a
+                  href="<%= basePath %>/open-account"
+                  class="btn-primary w-full cta-button">
+
+                  Open Account
+
+                </a>
+
+
+                <p class="risk-warning">
+
+                  Risk Warning: CFDs are complex instruments.
+
+                </p>
+
+              </div>
+
+
+              <!-- =================================================
+                   QUICK FACTS
+              ================================================== -->
+
+              <div class="card">
+
+                <h4 class="quick-facts-title">
+                  Quick Facts
+                </h4>
+
+
+                <div class="quick-facts-list">
+
+
+                  <% if (broker.brokerMinDeposit !== undefined) { %>
+
+                    <div class="quick-fact-row">
+
+                      <span class="text-muted">
+                        Min Deposit
+                      </span>
+
+                      <strong>
+                        $<%= broker.brokerMinDeposit || 0 %>
+                      </strong>
+
+                    </div>
+
+                  <% } %>
+
+
+                  <% if (broker.brokerLeverage) { %>
+
+                    <div class="quick-fact-row">
+
+                      <span class="text-muted">
+                        Max Leverage
+                      </span>
+
+                      <strong class="text-gold">
+                        <%= broker.brokerLeverage %>
+                      </strong>
+
+                    </div>
+
+                  <% } %>
+
+
+                  <% if (platforms.length > 0) { %>
+
+                    <div class="quick-fact-row">
+
+                      <span class="text-muted">
+                        Platforms
+                      </span>
+
+                      <strong>
+                        <%= platforms.join(", ") %>
+                      </strong>
+
+                    </div>
+
+                  <% } %>
+
+
+                  <% if (regulationTags.length > 0) { %>
+
+                    <div class="quick-fact-row">
+
+                      <span class="text-muted">
+                        Regulation
+                      </span>
+
+                      <strong class="strong-tag">
+                        <%= regulationTags.join(", ") %>
+                      </strong>
+
+                    </div>
+
+                  <% } %>
+
+
+                  <div class="quick-fact-row">
+
+                    <span class="text-muted">
+                      Local Payments
+                    </span>
+
+
+                    <% if (
+                      broker.brokerDataTags &&
+                      broker.brokerDataTags.includes(
+                        "JazzCash-Easypaisa"
+                      )
+                    ) { %>
+
+                      <strong class="text-green">
+                        ✓ Yes
+                      </strong>
+
+                    <% } else { %>
+
+                      <strong class="text-green">
+                        ✗ No
+                      </strong>
+
+                    <% } %>
+
+                  </div>
+
+
+                </div>
+
+              </div>
+
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+    <% } %>
+
   </div>
 
+
   <%- include('partials/footer') %>
-  <script>
-    // MY LOGIC ::::::::::::::::::::::::::::::::::::::::::
 
-    // 1. Find all hidden inputs/elements with the class '.brokerId' on the page and loop through each one
 
-    let ratingDiv = document.querySelectorAll('.rating-stars');
+  <!-- =============================================================
+       PAGE JAVASCRIPT
+  ============================================================= -->
 
-    ratingDiv.forEach(div => {
-      let ratingStars = div.querySelectorAll('span.star');
-
-      console.log('Current broker data rating string:', `<%= editAddBroker.brokerRating %>`);
-      console.log('Type of rating variable:', typeof `<%= editAddBroker.brokerRating %>`);
-      console.log('Target stars for this broker:', ratingStars);
-
-      for (let i = 0; i < Number(`<%= editAddBroker.brokerRating %>`); i++) {
-
-        // Check if the overall rating is a clean whole integer (e.g., 4 or 5)
-        // The '+' shorthand converts the string 'rating' into a number before checking
-        if (Number.isInteger(+`<%= editAddBroker.brokerRating %>`)) {
-          console.log('The rating number is a whole integer:', `<%= editAddBroker.brokerRating %>`);
-
-          // Add the full-star styling class to the star at the current loop index 'i'
-          ratingStars[i].classList.add('full-filled-star');
-
-        } else {
-          // If the number contains decimals (e.g., 0.6 or 4.5), execute this fallback branch
-          console.log('The rating number is a decimal/fraction:', `<%= editAddBroker.brokerRating %>`);
-
-          // First, provisionally light up the star at index 'i' fully
-          ratingStars[i].classList.add('full-filled-star');
-
-          // 5. Evaluate if the remaining fractional value is less than 1 
-          // Example: If rating is 0.6 and i = 0 -> (0.6 - 0) = 0.6. This is < 1, meaning this star is the fraction!
-          if (Number(`<%= editAddBroker.brokerRating %>`) - i < 1) {
-            // Swap out the full-star style for the half-filled style on this final index
-            ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
-            console.log('Star index matches the decimal remainder. Styled as half-filled.');
-          }
-        }
-      }
-    });
-    let ratingStars = document.querySelectorAll('.rating-stars span');
-
-    console.log('Current broker data rating string:', `<%= editAddBroker.brokerRating %>`);
-    console.log('Type of rating variable:', typeof `<%= editAddBroker.brokerRating %>`);
-    console.log('Target stars for this broker:', ratingStars);
-
-    for (let i = 0; i < Number(`<%= editAddBroker.brokerRating %>`); i++) {
-
-      // Check if the overall rating is a clean whole integer (e.g., 4 or 5)
-      // The '+' shorthand converts the string 'rating' into a number before checking
-      if (Number.isInteger(+`<%= editAddBroker.brokerRating %>`)) {
-        console.log('The rating number is a whole integer:', `<%= editAddBroker.brokerRating %>`);
-
-        // Add the full-star styling class to the star at the current loop index 'i'
-        ratingStars[i].classList.add('full-filled-star');
-
-      } else {
-        // If the number contains decimals (e.g., 0.6 or 4.5), execute this fallback branch
-        console.log('The rating number is a decimal/fraction:', `<%= editAddBroker.brokerRating %>`);
-
-        // First, provisionally light up the star at index 'i' fully
-        ratingStars[i].classList.add('full-filled-star');
-
-        // 5. Evaluate if the remaining fractional value is less than 1 
-        // Example: If rating is 0.6 and i = 0 -> (0.6 - 0) = 0.6. This is < 1, meaning this star is the fraction!
-        if (Number(`<%= editAddBroker.brokerRating %>`) - i < 1) {
-          // Swap out the full-star style for the half-filled style on this final index
-          ratingStars[i].classList.replace('full-filled-star', 'half-filled-star');
-          console.log('Star index matches the decimal remainder. Styled as half-filled.');
-        }
-      }
-    }
-  </script>
   <script src="/js/theme.js"></script>
   <script src="/js/script.js"></script>
   <script src="/js/emailWhatsAppRedirect.js"></script>
+
+  <script src="/js/broker-review.js"></script>
+
 </body>
 
 </html>

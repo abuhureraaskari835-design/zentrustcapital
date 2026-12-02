@@ -100,8 +100,8 @@
   <div class="page-wrapper">
     <div class="page-header">
       <div class="container">
-        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a
-            href="/brokers">Brokers</a><span>/</span><span>Compare</span></div>
+        <div class="breadcrumb"><a href="<%= basePath %>/">Home</a><span>/</span><a
+            href="<%= basePath %>/brokers">Brokers</a><span>/</span><span>Compare</span></div>
         <span class="section-label">
           <div class="ld">✦</div>
           Side-by-Side
@@ -121,7 +121,7 @@
               <% editAddBroker.forEach(broker => { %>
 
               <th><span
-                  class="<%= broker.brokerEditorsPick ? 'top-badge' : '' %>"><%= broker.brokerEditorsPick ? '⭐ #1 PICK' : '' %></span><%= broker.brokerName %>
+                  class="<%= broker.brokerPick ? 'top-badge' : '' %>"><%= broker.brokerPick ? '⭐ #1 PICK' : '' %></span><%= broker.brokerName %>
               </th>
               <% }) %>
             </tr>
@@ -138,7 +138,7 @@
                 <input hidden="text" value="<%= broker.id %>">
               </td>
 
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col best' : '' %>">
 
                 <div hidden class="broker-rating" data-rating="<%= broker.brokerRating %>"></div>
                 <div class="stars rating-stars" style="display: inline-block;">
@@ -158,7 +158,7 @@
 
               <td>Min Deposit</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col best' : '' %>">
                 $<%= broker.brokerMinDeposit %>
               </td>
               <% }) %>
@@ -166,14 +166,14 @@
             <tr>
               <td>Max Leverage</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col best' : '' %>">
                 <%= broker.brokerLeverage %></td>
               <% }) %>
             </tr>
             <tr>
               <td>Min Spread (EUR/USD)</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col best' : '' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col best' : '' %>">
                 <%= broker.brokerMinSpread %>
                 pips</td>
               <% }) %>
@@ -182,7 +182,7 @@
               <td>Commission/Lot</td>
 
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col' : '' %>">
                 <%= broker.commissionLot ? `$${broker.commissionLot}` : '✗ No' %>
                 <% }) %>
             </tr>
@@ -191,7 +191,7 @@
               <td>Regulation</td>
               <!-- <div class="tags"> -->
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col' : '' %>">
                 <%= broker.brokerTags.join(', ') %>
                 <% }) %>
               </td>
@@ -201,7 +201,7 @@
             <tr>
               <td>Platforms</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col' : '' %>">
                 <%= broker.brokerTags.filter(tag => ['MT4/MT5', 'MT4', 'MT5', 'cTrader'].includes(tag)).join(', ') %>
               </td>
               <% }) %>
@@ -210,7 +210,7 @@
               <td>Instant Withdrawal</td>
               <% editAddBroker.forEach(broker => { %>
               <td
-                class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('Instant-withdrawal') ? 'check' : 'cross' %>">
+                class="<%= broker.brokerPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('Instant-withdrawal') ? 'check' : 'cross' %>">
                 <%= broker.brokerDataTags.includes('Instant-withdrawal') ? '✓ Yes' : '✗ No' %></td>
               <% }) %>
             </tr>
@@ -218,7 +218,7 @@
               <td>JazzCash / Easypaisa</td>
               <% editAddBroker.forEach(broker => { %>
               <td
-                class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('JazzCash-Easypaisa') ? 'check' : 'cross' %>">
+                class="<%= broker.brokerPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('JazzCash-Easypaisa') ? 'check' : 'cross' %>">
                 <%= broker.brokerDataTags.includes('JazzCash-Easypaisa') ? '✓ Yes' : '✗ No' %></td>
               <% }) %>
             </tr>
@@ -226,14 +226,14 @@
               <td>Islamic Account</td>
               <% editAddBroker.forEach(broker => { %>
               <td
-                class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('Islamic-Account') ? 'check' : 'cross' %>">
+                class="<%= broker.brokerPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('Islamic-Account') ? 'check' : 'cross' %>">
                 <%= broker.brokerDataTags.includes('Islamic-Account') ? '✓ Yes' : '✗ No' %></td>
               <% }) %>
             </tr>
             <tr>
               <td>Welcome Bonus</td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('welcomeBonus') ? 'check' : 'cross' %>">
+              <td class="<%= broker.brokerPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('welcomeBonus') ? 'check' : 'cross' %>">
                 <%= broker.welcomeBonus ? `$${broker.welcomeBonus}` : '✗ No' %>
                 <% }) %>
               </td>
@@ -242,15 +242,15 @@
               <td>Crypto CFDs</td>
               <% editAddBroker.forEach(broker => { %>
               <td
-                class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('Crypto-CFDs') ? 'check' : 'cross' %>">
+                class="<%= broker.brokerPick ? 'highlight-col' : '' %> <%= broker.brokerDataTags.includes('Crypto-CFDs') ? 'check' : 'cross' %>">
                 <%= broker.brokerDataTags.includes('Crypto-CFDs') ? '✓ Yes' : '✗ No' %></td>
               <% }) %>
             </tr>
             <tr>
               <td></td>
               <% editAddBroker.forEach(broker => { %>
-              <td class="<%= broker.brokerEditorsPick ? 'highlight-col' : '' %>"><a href="/open-account"
-                  class="<%= broker.brokerEditorsPick ? 'btn-primary' : 'btn-secondary' %> btn-compare">Open Account</a>
+              <td class="<%= broker.brokerPick ? 'highlight-col' : '' %>"><a href="<%= basePath %>/open-account"
+                  class="<%= broker.brokerPick ? 'btn-primary' : 'btn-secondary' %> btn-compare">Open Account</a>
               </td>
 
               <% }) %>
@@ -296,7 +296,7 @@
           console.log('The rating number is a whole integer:', rating);
 
           // Add the full-star styling class to the star at the current loop index 'i'
-          // if(`<%= editAddBroker.brokerEditorsPick %>`){
+          // if(`<%= editAddBroker.brokerPick %>`){
           // ratingStars[i].classList.add('compare-full-filled-star');
 
           // }else{

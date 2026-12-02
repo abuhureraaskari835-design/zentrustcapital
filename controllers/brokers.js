@@ -1,39 +1,48 @@
-const editAddBroker = require('../models/Admin/broker.js');
-// let brokers = [];
+const Broker = require("../models/Admin/broker.js");
 
-exports.brokerPageController = (req, res, next) => {
-    // editAddBroker.fetchAll(brokers => {
-    editAddBroker.fetchAll((brokers) => {
-        res.render('brokers', {
-            editAddBroker: brokers,
-            currentPage: 'brokers',
-            title: 'Top Brokers'
-        });
-        // })
-        console.log('Fetched brokers:', brokers);
+// ============================================================
+// ALL BROKERS
+// ============================================================
 
+exports.brokerPageController = async (req, res, next) => {
+  try {
+    const brokers = await Broker.find().sort({ createdAt: -1 });
 
+    res.render("brokers", {
+      editAddBroker: brokers,
+      currentPage: "brokers",
+      title: "Top Brokers",
+      isLoggedIn: req.isLoggedIn,
     });
+  } catch (error) {
+    next(error);
+  }
 };
 
-exports.readMoreBrokerPageController = (req, res, next) => {
-    const brokerId = req.params.j; // Extract the broker ID from the URL parameters
+// ============================================================
+// REGULATED / TAGGED BROKERS
+// ============================================================
 
-    editAddBroker.findByid(brokerId, fetchedBroker => {
-            console.log('Broker Found by Id', brokerId, fetchedBroker);
+exports.regulatedBrokerPageController = async (req, res, next) => {
+  try {
+    const requiredTags = req.params.j
+      .split("-")
+      .map((tag) => tag.trim())
+      .filter(Boolean);
 
+    const brokers = await Broker.find({
+      brokerTags: {
+        $in: requiredTags,
+      },
+    }).sort({ createdAt: -1 });
 
-        if (!fetchedBroker) {
-            res.redirect('/error404'); // Redirect to 404 page if home not found
-        } else {
-            console.log('Broker Found by Id', fetchedBroker);
-
-            res.render('broker-review', {
-                editAddBroker: fetchedBroker,
-                title: fetchedBroker.brokerName,
-                currentPage: fetchedBroker.brokerName
-            })
-        }
-    })
-}
-
+    res.render("brokers", {
+      editAddBroker: brokers,
+      currentPage: "regulatedBrokers",
+      title: "Regulated Brokers " + requiredTags.join(", "),
+      isLoggedIn: req.isLoggedIn,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
